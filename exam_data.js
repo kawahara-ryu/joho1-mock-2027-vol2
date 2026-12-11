@@ -153,6 +153,18 @@ window.MOCK_EXAM_2027_VOL2 = {
                         <div class="dlg-line"><span class="dlg-sp">ハムスターさん：</span><span>なるほど！それからP-02の <code>CC BY-NC-SA</code> ですが、「改変（加工）」をしてポスターへ載せても大丈夫でしょうか？また、P-03のように利用者の履歴に応じて見たい情報だけに囲まれてしまう現象の名前も気になります。</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>CCライセンスの4つの条件記号（<code>BY</code>, <code>NC</code>, <code>ND</code>, <code>SA</code>）の意味を正確に区別しよう。P-02の表記には「改変禁止」を示す記号が入っていない点と、<code>SA</code> が何を求めているかがポイントだね（<span class="exam-uline"><span class="uline-tag">(b)</span>P-02の条件とP-03の現象名</span>）。</span></div>
                     </div>
+                    <div class="fig-cap">表1-0B：クリエイティブ・コモンズ（CC）ライセンスを構成する4つの条件記号</div>
+                    <table class="exam-table compact">
+                        <thead>
+                            <tr><th>記号</th><th>条件名称</th><th>意味（利用時に守るべきルール）</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>BY</code></td><td>表示（Attribution）</td><td>原著作者のクレジット（氏名・作品名等）を表示すること</td></tr>
+                            <tr><td><code>NC</code></td><td>非営利（NonCommercial）</td><td>営利目的（商業販売など）での利用を禁止すること</td></tr>
+                            <tr><td><code>ND</code></td><td>改変禁止（NoDerivatives）</td><td>元の作品を加工・編集・翻訳など改変して公開することを禁止</td></tr>
+                            <tr><td><code>SA</code></td><td>継承（ShareAlike）</td><td>改変した二次的著作物を公開する際は、元と同一のライセンスを付けること</td></tr>
+                        </tbody>
+                    </table>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】（下線部(a)）・【イ】（下線部(b)）</strong> に解答せよ。</p>
                 </div>
 
@@ -218,6 +230,11 @@ window.MOCK_EXAM_2027_VOL2 = {
                             </svg>
                         </div>
                     </div>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ちくわさん：</span><span>図1-1の改善前は、すべてのテキストブロックが同じくらいの大きさで左端もバラバラだったから、どこから読めばいいのか迷ってしまいました。改善後では、見出しと本文のまとまりを近づけて別ブロックとの間に十分な余白を空け、さらにピンクの破線のように左端の軸をピシッと揃えました！</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ハムスターさん：</span><span>しかも見出しの青い帯を全セクションで統一して、大見出しだけを大きく黄色にしてメリハリを付けたから一気にプロっぽいね！ところで、Web画面上で鮮やかに見えた蛍光色のタイトルを学校のカラープリンタで印刷したら、少し暗い色味に変わったのはどうしてだろう？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>いいところに気づいたね！図1-2のように、液晶ディスプレイは赤・緑・青（<code>RGB</code>）の光を足し合わせる方式なのに対し、紙への印刷はシアン・マゼンタ・イエロー（<code>CMY</code>）のインキで光を吸収する方式だから、表現できる色の範囲（色域）や混色原理がまったく違うんだよ（<strong>【ウ】【エ】</strong>）。</span></div>
+                    </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ウ】【エ】</strong> に解答せよ。</p>
                 </div>
 
@@ -232,6 +249,35 @@ window.MOCK_EXAM_2027_VOL2 = {
                         </ul>
                     </div>
                     <p>また、コンピュータ内部での数値表現について、<strong>8ビットの2の補数表現</strong>を用いた負の数の表現と桁あふれ（オーバーフロー）、および浮動小数点数で生じる計算誤差（<code>0.1 + 0.2</code> が厳密に <code>0.3</code> にならない現象や、<code>1.0 × 10⁸ + 0.001</code> のように桁が大きく異なる数同士の加算で小さい数が消える現象）についても確認を行った。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ブロッコリーさん：</span><span>ラインAは「白が12個・黒が14個・白が6個」と連続しているから、1組5ビットの規則を使えばたった3組で全部表せて大幅圧縮できるね（<strong>【オ】</strong>）！じゃあラインBの市松模様も同じ規則で圧縮すればきっと半分くらいに小さくなるはずだよね？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>実際に1画素ずつ数えてごらん！ラインBは1画素ごとに白と黒が入れ替わるから、1組が表せるのはたった1画素分だけなんだ。32画素をそのまま圧縮するとビット数が逆にどうなるか計算してみよう（<strong>【カ】</strong>）。それから、コンピュータ内部で負の整数を表す「<strong>8ビット2の補数</strong>」（<strong>図1-3</strong>）と、浮動小数点数で起きる2種類の計算誤差の区別も確認しておこう。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">ブロッコリーさん：</span><span>図1-3を見ると、<code>-19</code> を作るときはまず <code>+19</code> を2進8ビットにして全ビット反転（1の補数）し、最後に忘れず <code>+1</code> を足すんだね！しかも8ビットの符号付き範囲を超えると最上位ビット（符号ビット）が反転して正の足し算が急に負になる<strong>オーバーフロー</strong>が起きるのも気をつけよう（<strong>【キ】【ク】</strong>）。</span></div>
+                    </div>
+                    <div class="svg-frame">
+                        <div class="fig-cap">図1-3：8ビット「2の補数」表現の生成手順と符号付き表現範囲</div>
+                        <svg viewBox="0 0 540 132" class="exam-svg" aria-label="8ビット2の補数の生成手順図">
+                            <rect x="2" y="2" width="536" height="128" rx="10" fill="#07191A" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.5"/>
+                            <rect x="14" y="16" width="146" height="58" rx="7" fill="#0E2A2D" stroke="#38BDF8" stroke-width="1.5"/>
+                            <text x="87" y="36" text-anchor="middle" fill="#7DD3FC" font-size="10.5" font-weight="900">① 絶対値 +19 (8bit)</text>
+                            <text x="87" y="58" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="900">0001 0011</text>
+
+                            <text x="176" y="50" text-anchor="middle" fill="#FDE047" font-size="15" font-weight="900">➡</text>
+
+                            <rect x="192" y="16" width="150" height="58" rx="7" fill="#1E1B3A" stroke="#A78BFA" stroke-width="1.5"/>
+                            <text x="267" y="36" text-anchor="middle" fill="#DDD6FE" font-size="10.5" font-weight="900">② 全ビット反転 (1の補数)</text>
+                            <text x="267" y="58" text-anchor="middle" fill="#FEF08A" font-size="13" font-weight="900">1110 1100</text>
+
+                            <text x="358" y="50" text-anchor="middle" fill="#FDE047" font-size="15" font-weight="900">➡</text>
+
+                            <rect x="374" y="16" width="152" height="58" rx="7" fill="#2A121C" stroke="#FB7185" stroke-width="1.8"/>
+                            <text x="450" y="36" text-anchor="middle" fill="#FECDD3" font-size="10.5" font-weight="900">③ さらに +1 (2の補数)</text>
+                            <text x="450" y="58" text-anchor="middle" fill="#FDE047" font-size="13" font-weight="900">[ ? (【キ】) ]</text>
+
+                            <rect x="14" y="88" width="512" height="30" rx="6" fill="#0B2022" stroke="#2DD4BF" stroke-opacity="0.5"/>
+                            <text x="270" y="107" text-anchor="middle" fill="#99F6E4" font-size="10.5" font-weight="800">最上位ビット(MSB): 0＝0以上（0〜+127） ／ 1＝負数（-128〜-1） ※ 範囲外はオーバーフロー!</text>
+                        </svg>
+                    </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【オ】【カ】【キ】【ク】</strong> に解答せよ。</p>
                 </div>
 
@@ -249,6 +295,36 @@ window.MOCK_EXAM_2027_VOL2 = {
                         </tbody>
                     </table>
                     <p>さらに、このプライベートIPアドレスを使う校内LANの端末からインターネットへ接続するためのアドレス変換技術や自動IP付与の仕組み、および動画のライブ配信とWebページ転送におけるトランスポート層プロトコル（TCPとUDP）の使い分けについても整理した。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>表1-1の第4オクテットを見ると、端末IP <code>25</code>（<code>0001 1001</code>）とマスク <code>240</code>（<code>1111 0000</code>）のビットごとの論理積（AND）をとればネットワークアドレスが出るんだね！さらにホスト部が4ビットだから <code>2⁴ = 16</code> 個のアドレスがあるけれど、全部を端末へ割り当てられるわけじゃないんだよね（<strong>【ケ】</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>そう！<strong>図1-4</strong>のように先頭のネットワークアドレスと末尾のブロードキャストアドレスの2個は予約済みなので除外するよ。また、プライベートIPからインターネットへ出る際の変換技術や、動画生配信とWeb転送でのTCP/UDPの使い分けも整理しておこう（<strong>【コ】</strong>）。</span></div>
+                    </div>
+                    <div class="svg-frame">
+                        <div class="fig-cap">図1-4：サブネット <code>/28</code>（ホスト部4bit＝16アドレス）の割当構造とNAPT経由の外部通信</div>
+                        <svg viewBox="0 0 540 124" class="exam-svg" aria-label="IPv4サブネット/28割当とNAPT構成図">
+                            <rect x="2" y="2" width="536" height="120" rx="10" fill="#07191A" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.5"/>
+                            <rect x="14" y="16" width="116" height="44" rx="6" fill="#2A121C" stroke="#FB7185" stroke-width="1.5"/>
+                            <text x="72" y="34" text-anchor="middle" fill="#FECDD3" font-size="10" font-weight="900">ネットワークアドレス</text>
+                            <text x="72" y="50" text-anchor="middle" fill="#FDE047" font-size="10" font-weight="900">末尾 [ ? (【ケ】) ]</text>
+
+                            <rect x="138" y="16" width="174" height="44" rx="6" fill="#0D3B38" stroke="#2DD4BF" stroke-width="1.8"/>
+                            <text x="225" y="34" text-anchor="middle" fill="#99F6E4" font-size="10" font-weight="900">端末へ割当可能なホスト範囲</text>
+                            <text x="225" y="50" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">最大 [ ? (【ケ】) ] 台</text>
+
+                            <rect x="320" y="16" width="114" height="44" rx="6" fill="#2A121C" stroke="#FB7185" stroke-width="1.5"/>
+                            <text x="377" y="34" text-anchor="middle" fill="#FECDD3" font-size="10" font-weight="900">ブロードキャスト</text>
+                            <text x="377" y="50" text-anchor="middle" fill="#FDE047" font-size="10" font-weight="900">全ホストbit=1 (不可)</text>
+
+                            <rect x="444" y="16" width="82" height="90" rx="8" fill="#1E1B3A" stroke="#A78BFA" stroke-width="1.8"/>
+                            <text x="485" y="40" text-anchor="middle" fill="#DDD6FE" font-size="10" font-weight="900">校内ルータ</text>
+                            <text x="485" y="59" text-anchor="middle" fill="#FDE047" font-size="9" font-weight="900">変換ゲートウェイ</text>
+                            <text x="485" y="78" text-anchor="middle" fill="#99F6E4" font-size="8.8">プライベートIP</text>
+                            <text x="485" y="93" text-anchor="middle" fill="#99F6E4" font-size="8.8">⇄ グローバルIP</text>
+
+                            <rect x="14" y="72" width="420" height="34" rx="6" fill="#0B2225" stroke="#38BDF8" stroke-opacity="0.5"/>
+                            <text x="224" y="93" text-anchor="middle" fill="#BAE6FD" font-size="9.5" font-weight="800">外部通信時は用途に応じて TCP / UDP を使い分けて通信（【コ】）</text>
+                        </svg>
+                    </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ケ】【コ】</strong> に解答せよ。</p>
                 </div>
             `,
@@ -257,16 +333,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q1_1',
                     label: 'ア',
                     points: 2,
+                    format: 'ab',
+                    noShuffle: true,
                     unit: '第1章：ブレインストーミング4原則・KJ法',
-                    prompt: '問1の下線部(a)（P-01）について、ブレインストーミングの原則と、付箋の意見をグループ化して構造化する手法の組合せとして正しいものを選べ。',
+                    prompt: '問1の下線部(a)（P-01）の発想・整理技法に関する次の記述 a・b の正誤の組合せとして正しいものを選べ。',
+                    statements: {
+                        a: 'ブレインストーミングでは議論の効率を高めるため、発言が出た瞬間に実現可能性を厳しく採点して不採用案をすぐ却下するのが原則である。',
+                        b: '付箋などに書き出した多数のアイデアを似た傾向ごとにグループ化し、見出しを付けて全体を構造化する収束技法は KJ法 と呼ばれる。'
+                    },
                     opts: [
-                        '批判厳禁・質より量・自由奔放・結合改善を徹底する ／ KJ法',
-                        '発言と同時に実現可能性を厳しく採点して却下する ／ 特性要因図',
-                        'リーダー1名だけが案を出し他メンバーは賛否のみ投票する ／ パレート図',
-                        '過去の成功事例だけを3件以内で列挙して議論を打ち切る ／ ガントチャート'
+                        'a：正 ／ b：正',
+                        'a：正 ／ b：誤',
+                        'a：誤 ／ b：正',
+                        'a：誤 ／ b：誤'
                     ],
-                    ans: 0,
-                    explain: 'ブレインストーミングは「批判厳禁・自由奔放・質より量・結合改善」の4原則で発散思考を促す。その後、出た意見を付箋ごとに整理し似たもの同士をグループ化して見出しを付ける収束技法が KJ法 である！',
+                    ans: 2,
+                    explain: 'a は誤（ブレインストーミングの4原則は「批判厳禁・自由奔放・質より量・結合改善」であり、発散段階での批判・却下は厳禁！）。b は正（付箋のグルーピングと構造化を行う代表的収束技法が KJ法）。',
                     reviewApp: { title: 'たこ焼き探偵のPDCA問題解決ラボ', url: `${GH_BASE}/joho1-ch1-pdca-lab/` }
                 },
                 {
@@ -289,13 +371,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q1_3',
                     label: 'ウ',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第2章：デザイン4原則（近接・整列・反復・対比）',
-                    prompt: '図1-1の改善後ポスターにおいて、「関連する見出しと説明文を近くにまとめて他ブロックと余白を空ける原則」と「左端の基準線を一直線に揃える原則」の組合せを選べ。',
+                    prompt: '図1-1の改善後ポスターにおいて、「関連する見出しと説明文を近くにまとめて他ブロックと余白を空ける原則」と「左端の基準線を一直線に揃える原則」の組合せを次の語群から選べ。',
                     opts: [
                         '近接（グループ化） ／ 整列（ライン揃え）',
                         '反復（ルール統一） ／ 対比（コントラスト）',
                         '整列（ライン揃え） ／ 反復（ルール統一）',
-                        '対比（メリハリ） ／ 近接（グループ化）'
+                        '対比（メリハリ） ／ 近接（グループ化）',
+                        '近接（グループ化） ／ 反復（ルール統一）',
+                        '対比（メリハリ） ／ 整列（ライン揃え）'
                     ],
                     ans: 0,
                     explain: '関連情報を近づけて余白で区切るのが「近接」、左端など見えない軸で位置を揃えるのが「整列」、見出し色や書式を統一するのが「反復」、サイズや色に強弱をつけるのが「対比」！',
@@ -353,13 +438,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q1_7',
                     label: 'キ',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第3章：8ビット2の補数・オーバーフロー',
-                    prompt: '10進数の負の数「-19」を8ビットの2の補数表現で表したビット列と、8ビット2の補数で表現可能な整数範囲の組合せとして正しいものを選べ。',
+                    prompt: '図1-3の手順により10進数の「-19」を8ビットの2の補数表現で表したビット列と、8ビット2の補数で表現可能な整数範囲の組合せを次の語群から選べ。',
                     opts: [
                         '11101101 ／ -128 〜 +127',
                         '11101100 ／ -128 〜 +127',
                         '10010011 ／ -127 〜 +127',
-                        '11101101 ／ -255 〜 +255'
+                        '11101101 ／ -255 〜 +255',
+                        '11101110 ／ -128 〜 +127',
+                        '11101100 ／ -127 〜 +128'
                     ],
                     ans: 0,
                     explain: '+19 = 00010011 → 全ビット反転（1の補数）で 11101100 → さらに +1 して 11101101！（+1忘れの 11101100 に要注意！）。8bit符号付き2の補数の表現範囲は -128 〜 +127（256通り）で、+100 + +50 = +150 のように+127を超えると最上位ビットが1になり負数と誤認される（オーバーフロー）。',
@@ -369,13 +457,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q1_8',
                     label: 'ク',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第3章：浮動小数点数と計算誤差（丸め・情報落ち）',
-                    prompt: '問3にある2つの計算誤差、①「0.1 + 0.2 が厳密に 0.3 にならない誤差」と ②「1.0×10⁸ + 0.001 で小さい方の数が無視される誤差」の名称の組合せを選べ。',
+                    prompt: '問3にある2つの計算誤差、①「0.1 + 0.2 が厳密に 0.3 にならない誤差」と ②「1.0×10⁸ + 0.001 で小さい方の数が無視される誤差」の名称の組合せを次の語群から選べ。',
                     opts: [
                         '① 丸め誤差 ／ ② 情報落ち',
                         '① 桁落ち ／ ② 打ち切り誤差',
                         '① 情報落ち ／ ② 丸め誤差',
-                        '① オーバーフロー ／ ② 桁落ち'
+                        '① オーバーフロー ／ ② 桁落ち',
+                        '① 丸め誤差 ／ ② 桁落ち',
+                        '① 打ち切り誤差 ／ ② 情報落ち'
                     ],
                     ans: 0,
                     explain: '0.1 は2進数で 0.0001100110011... と無限循環小数になるため有限ビットで丸める際に「丸め誤差」が発生する。絶対値が極端に大きい数と小さい数を足し引きして小さい数が消えるのが「情報落ち」、ほぼ等しい2数の引き算で有効桁が減るのが「桁落ち」！',
@@ -401,16 +492,18 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q1_10',
                     label: 'コ',
                     points: 2,
+                    multi: 2,
                     unit: '第5章：NAT/NAPT・DHCP・TCP vs UDP',
-                    prompt: '校内LANのプライベートIPアドレスをグローバルIPへ変換してインターネット通信を可能にする技術と、多少のパケット欠損よりリアルタイム性を優先する動画生配信に適したプロトコルの組合せを選べ。',
+                    prompt: '図1-4および校内LANとインターネットの通信技術（NAPT・DHCP・TCP・UDP）に関する記述として正しいものを、次の5つから 2 つ選べ（順不同・完答）。',
                     opts: [
-                        'NAT / NAPT（IPマスカレード） ／ UDP',
-                        'DHCP（動的IP自動割当て） ／ TCP',
-                        'DNS（ドメイン名解決） ／ UDP',
-                        'NAT / NAPT（IPマスカレード） ／ TCP'
+                        'NAPT（IPマスカレード）はプライベートIPアドレスとポート番号をグローバルIP側へ対応付け、複数端末の同時外部通信を可能にする。',
+                        'DHCP はドメイン名から対応するIPアドレスを検索して返す仕組みであり、Webサイトの暗号化も同時に行う。',
+                        'TCP はパケットの到達確認や再送制御を一切省くことで、通信の確実性よりも遅延の少なさを最優先するプロトコルである。',
+                        'UDP は再送制御を省くことでリアルタイム性を高められるため、多少の欠損より低遅延が重要な動画生配信や音声通話に適している。',
+                        'プライベートIPアドレスは世界中のインターネット上で重複せず一意に割り当てられるため、ルータ変換なしでそのまま外部へ届く。'
                     ],
-                    ans: 0,
-                    explain: 'プライベートIPとグローバルIPをポート番号込みで多対1変換するのが NAPT（NAT）。また、到達確認・再送制御で確実性を重視する TCP に対し、再送を省いて低遅延・リアルタイム性を優先するプロトコルが UDP である！',
+                    ans: [0, 3],
+                    explain: '正しいのは「NAPT（IPマスカレード）によるプライベートIP⇄グローバルIP変換」と「低遅延・リアルタイム性重視のUDP」の2つ！DHCPはLAN内端末へのIP自動割当て（名前解決はDNS）、TCPは到達確認＆再送制御で確実性重視。',
                     reviewApp: { title: '回線交換 vs パケット交換（電脳郵便局）', url: `${GH_BASE}/joho1-ch5-circuit-vs-packet/` }
                 }
             ]
@@ -491,6 +584,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                             <polygon points="138,116 147,111 147,121" fill="#2DD4BF"/>
                             <text x="280" y="109" text-anchor="middle" fill="#5EEAD4" font-size="10" font-weight="900">③ 以降の大量データは［ 共通鍵K ］で高速暗号通信</text>
                         </svg>
+                    </div>
+                    <div class="fig-cap" style="margin-top:10px;">表A-2：文化祭Web受付システムで検証したセキュリティ攻撃事例とHTML/CSS設計方針</div>
+                    <table class="exam-table compact">
+                        <thead>
+                            <tr><th>検証ID</th><th>想定された事象・課題</th><th>システム設計上の着眼点</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S-01</td><td>予約フォームの入力欄へ <code>' OR '1'='1</code> のような特殊文字列を入れられ、データベースから全予約情報が不正抽出されるおそれがある。</td><td>入力値をSQL文と文字列連結せず、<strong>プレースホルダ（バインド機構）</strong>で安全に分離する。</td></tr>
+                            <tr><td>S-02</td><td>感想掲示板の投稿欄へ <code>&lt;script&gt;...&lt;/script&gt;</code> を書き込まれ、ページを開いた他人のブラウザ上で不正なプログラムが実行されるおそれがある。</td><td>出力時に <code>&lt;</code> や <code>&gt;</code> を文字実体参照へ無害化する<strong>HTMLエスケープ処理</strong>を徹底する。</td></tr>
+                            <tr><td>S-03</td><td>告知サイト全12ページの背景色と文字サイズを直前に変更したくなったが、各HTMLタグへ直接スタイルが直書きされており全ページ手修正が必要になった。</td><td>HTMLは文書構造（見出し・段落）、<strong>外部CSS</strong>はデザインと役割を分離して一括管理する。</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ちくわさん：</span><span>図A-1のハイブリッド暗号って、なんで最初から最後まで公開鍵暗号だけで送らないんですか？その方が手順が1段階少なくてシンプルに見えるんですけど…。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ハムスターさん：</span><span>公開鍵暗号は計算がとても重いから、画像や予約データを丸ごと暗号化するとサーバがパンクしちゃうんだよ！だから最初の「共通鍵の安全な受け渡し」だけ公開鍵暗号を使って、本番の大量通信は超高速な共通鍵暗号に切り替えるんだね（<strong>【エ】</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>完璧な理解だね！さらに手順①で認証局（CA）の署名付きサーバ証明書を検証しないと、悪意ある第三者が偽の公開鍵を送りつける「なりすまし（中間者攻撃）」を防げないよ（<strong>【オ】</strong>）。表A-2のS-01〜S-03とあわせてWeb安全設計を仕上げよう（<strong>【カ】【キ】</strong>）。</span></div>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】【カ】【キ】</strong> に解答せよ。</p>
                 </div>
@@ -575,6 +684,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                             <text x="421" y="185" text-anchor="middle" fill="#99F6E4" font-size="9.5" font-weight="800">返済額を増やすと元金が早く減り利息も激減!</text>
                         </svg>
                     </div>
+                    <div class="fig-cap" style="margin-top:10px;">表B-2：毎月の返済額別シミュレーション集計表（元金100,000円・年利15%・ボーナスなし）</div>
+                    <table class="exam-table compact">
+                        <thead>
+                            <tr><th>毎月返済額 (B3)</th><th>1ヶ月目利息</th><th>1ヶ月目元金充当</th><th>完済までの月数</th><th>総支払利息</th><th>総支払額</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>月 1,000 円</td><td>1,250 円</td><td><strong>-250 円（残高増!）</strong></td><td>完済不能（発散）</td><td>∞（増加し続ける）</td><td>完済不能</td></tr>
+                            <tr><td>月 3,000 円</td><td>1,250 円</td><td>1,750 円</td><td>44 ヶ月</td><td>30,139 円</td><td>130,139 円</td></tr>
+                            <tr><td>月 5,000 円</td><td>1,250 円</td><td>3,750 円</td><td>24 ヶ月</td><td>15,782 円</td><td>115,782 円</td></tr>
+                            <tr><td>月 10,000 円</td><td>1,250 円</td><td>8,750 円</td><td>11 ヶ月</td><td>7,497 円</td><td>107,497 円</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ちくわさん：</span><span>表B-2と図B-1を見てゾッとしたよ…！月3,000円返済だと44ヶ月もかかって利息だけで <code>30,139円</code> も取られるし、月1,000円返済に下げたら初月の利息 <code>1,250円</code> すら払えずに借金が毎月増え続けるんだね（<strong>【シ】【ス】</strong>）！</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>数式モデルで「発散する境界」を事前にシミュレーションしたからこそ気づけた大発見だね。最後に、こうした確定的モデルを現実のクレジットカード契約へ当てはめるとき、単純化のために省いた条件（追加利用や金利改定・遅延損害金など）をどう扱うべきかも押さえておこう（<strong>【セ】</strong>）。</span></div>
+                    </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ク】【ケ】【コ】【サ】【シ】【ス】【セ】</strong> に解答せよ。</p>
                 </div>
             `,
@@ -615,16 +740,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q2_3',
                     label: 'ウ',
                     points: 3,
+                    format: 'ab',
+                    noShuffle: true,
                     unit: '第5章：水平垂直パリティの誤り検出・訂正の限界',
-                    prompt: '水平垂直パリティ方式において、同じ行の中の2ビットが同時に反転してしまった場合に起きる現象として最も適切なものを選べ。',
+                    prompt: '水平垂直パリティ方式の誤り検出・訂正能力に関する次の記述 a・b の正誤の組合せとして正しいものを選べ。',
+                    statements: {
+                        a: '同じ行の中の2ビットが同時に反転した場合、その行に含まれる 1 の個数の偶奇は変化せず行パリティでは異常が出ないため、自動訂正はできない。',
+                        b: 'データ部の行パリティと列パリティを両方付加していれば、通信中に3ビットや4ビット同時に反転しても、常にすべての誤り座標を一意に特定して自動訂正できる。'
+                    },
                     opts: [
-                        'その行の1の個数の偶奇は変化せず行パリティでは異常が出ないため、自動訂正はできない。',
-                        '行パリティと列パリティがともに4箇所で奇数になるため、2ビットとも自動で完全訂正できる。',
-                        '行パリティには異常が検出されるが列パリティには一切変化が出ず、データ全体が破棄される。',
-                        '偶数パリティから奇数パリティへ自動切替されるため、何ビット反転しても常に訂正できる。'
+                        'a：正 ／ b：正',
+                        'a：正 ／ b：誤',
+                        'a：誤 ／ b：正',
+                        'a：誤 ／ b：誤'
                     ],
-                    ans: 0,
-                    explain: '同一行で2ビット同時に反転すると、1の個数は ±2 または ±0 変化するため偶奇が変わらず、行パリティでは異常を検出できない！列パリティ2列が奇数になり「誤り発生」自体は分かるが、どの行かが特定できず自動訂正は不可となる。',
+                    ans: 1,
+                    explain: 'a は正（同一行の2ビット同時反転では1の個数が ±2 または ±0 変化するため偶奇が変わらず行パリティをすり抜ける）。b は誤（水平垂直パリティで自動訂正できるのは1ビット誤りのみで、2ビット以上の同時誤りは座標を一意特定できない！）。',
                     reviewApp: { title: '回線交換 vs パケット交換（電脳郵便局）', url: `${GH_BASE}/joho1-ch5-circuit-vs-packet/` }
                 },
                 {
@@ -647,16 +778,18 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q2_5',
                     label: 'オ',
                     points: 2,
-                    unit: '第5章：認証局（CA）とディジタル証明書',
-                    prompt: '図A-1の手順①で、信頼できる第三者機関である認証局（CA）が発行した「サーバ証明書」をブラウザが検証する主な目的を選べ。',
+                    multi: 2,
+                    unit: '第5章：認証局（CA）とディジタル証明書・HTTPS',
+                    prompt: '図A-1の HTTPS（TLS）通信および認証局（CA）が発行するサーバ証明書の役割として正しいものを、次の5つから 2 つ選べ（順不同・完答）。',
                     opts: [
-                        '受け取った公開鍵がなりすましではなく正当な接続先サーバ本人のものであることを確認するため。',
-                        '来場者のスマートフォンに保存されたパスワード一覧を認証局のデータベースへ自動バックアップするため。',
-                        '通信速度を2倍に高速化するため、暗号化を省略してもよい安全な回線かどうかを判定するため。',
-                        'Webサーバのハードディスク容量とCPU温度が正常範囲内にあることを証明するため。'
+                        'ブラウザは認証局（CA）の公開鍵を用いてサーバ証明書の署名を検証し、受け取ったサーバ公開鍵がなりすましでないことを確認する。',
+                        '認証局（CA）は利用者のスマートフォンに保存された全パスワードを自動収集してバックアップする役割を担う。',
+                        '手順②で来場者ブラウザが生成した共通鍵Kは、正当なサーバの秘密鍵を持つサーバ本人しか復号できないため安全に配送できる。',
+                        '通信経路上のすべてのルータがデータ中身を検査できるよう、手順③の共通鍵Kは暗号化せず平文のまま送信する。',
+                        'サーバ証明書が有効であれば、Webサーバ側のSQLインジェクションやXSSなどのプログラム脆弱性も自動的にすべて修復される。'
                     ],
-                    ans: 0,
-                    explain: '悪意ある攻撃者が偽の公開鍵を送りつける「中間者攻撃（なりすまし）」を防ぐため、認証局（CA）が秘密鍵で署名したサーバ証明書をブラウザが検証して公開鍵の正当性を確認する！',
+                    ans: [0, 2],
+                    explain: '正しいのは「① CA発行のサーバ証明書検証によるなりすまし（中間者攻撃）防止」と「② サーバ公開鍵で暗号化した共通鍵Kはサーバの秘密鍵でしか復号できない安全な鍵配送」の2つ！なおHTTPSは通信経路の暗号化であり、サーバアプリ自体のSQLi/XSS脆弱性は別に対策が必要。',
                     reviewApp: { title: '公開鍵暗号とデジタル署名', url: `${GH_BASE}/joho1-ch5-public-key-lab/` }
                 },
                 {
@@ -679,16 +812,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q2_7',
                     label: 'キ',
                     points: 2,
+                    format: 'ab',
+                    noShuffle: true,
                     unit: '第2章：HTML（文書構造）とCSS（デザイン）の分離',
-                    prompt: '文化祭の複数Webページを作成する際、HTMLファイル内に直接デザイン属性を書き込まず、外部CSSファイルへ分離して管理する利点として最も適切なものを選べ。',
+                    prompt: '表A-2の検証 S-03（HTMLと外部CSSの分離設計）に関する次の記述 a・b の正誤の組合せを選べ。',
+                    statements: {
+                        a: 'HTMLでは見出し・段落・リストなどの文書構造（意味）を記述し、文字色や余白・レイアウトなどの見た目はCSSで定義して役割を分離するのが望ましい。',
+                        b: '複数ページで共通の外部CSSファイルを読み込む設計にしておけば、1つのCSSファイルを修正するだけで全ページの配色や文字サイズを一括変更でき、保守性が高まる。'
+                    },
                     opts: [
-                        '1つのCSSファイルを修正するだけで全ページの配色や文字サイズを一括変更でき、保守性が高まる。',
-                        'HTMLファイルから見出しタグや段落タグをすべて削除できるため、通信データ量が常に10分の1になる。',
-                        '外部CSSを使うと自動的にHTTPS暗号化が有効になり、パスワード入力欄のセキュリティが完全になる。',
-                        'CSSファイルへ記述したテキストは検索エンジンや音声読み上げソフトから完全に隠蔽できる。'
+                        'a：正 ／ b：正',
+                        'a：正 ／ b：誤',
+                        'a：誤 ／ b：正',
+                        'a：誤 ／ b：誤'
                     ],
                     ans: 0,
-                    explain: 'HTMLは「見出し・段落・ナビゲーション」などの文書構造（意味）、CSSは「色・余白・レイアウト」などの見た目を担当する。外部CSSへ分離すれば、サイト全体のデザイン統一や一括修正が圧倒的に楽になる！',
+                    explain: 'a・b ともに正！文書構造（HTML）と見た目（CSS）を分離することで、複数ページの統一感・保守性・音声読み上げ（アクセシビリティ）のすべてが大きく向上する！',
                     reviewApp: { title: 'ハムスター＆ちくわの爆速HTML・CSSスタジオ', url: `${GH_BASE}/joho1-ch2-html-css/` }
                 },
                 {
@@ -727,13 +866,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q2_10',
                     label: 'コ',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第6章：表計算の絶対参照とオートフィル',
-                    prompt: '表B-1のセル C6（1ヶ月目の利息）に入力し、7行目以降へ下方向にオートフィルでコピーしても正しく動作する数式として最も適切なものを選べ。',
+                    prompt: '表B-1のセル C6（1ヶ月目の利息）に入力し、7行目以降へ下方向にオートフィルでコピーしても正しく動作する数式を次の語群から選べ。',
                     opts: [
                         '=INT(B6*\u0024B\u00242/12)',
                         '=INT(\u0024B\u00246*B2/12)',
                         '=INT(B6*B2/12)',
-                        '=INT(\u0024B\u00246*\u0024B\u00242/12)'
+                        '=INT(\u0024B\u00246*\u0024B\u00242/12)',
+                        '=INT(B6*\u0024B\u00243/12)',
+                        '=INT(B6*\u0024B\u00242*12)'
                     ],
                     ans: 0,
                     explain: '前月残高 B6 は下へコピーしたときに B7, B8... と連動させる（相対参照）一方、年利セル B2 は常に固定する必要があるため絶対参照 \u0024B\u00242 にする！よって =INT(B6*\u0024B\u00242/12) が正解。',
@@ -791,16 +933,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q2_14',
                     label: 'セ',
                     points: 2,
+                    format: 'ab',
+                    noShuffle: true,
                     unit: '第6章：モデル化の前提条件と現実適用上の限界',
-                    prompt: 'このリボルビング払いモデルを現実のクレジットカード利用へ適用して意思決定する際の適切な態度として、最も妥当なものを選べ。',
+                    prompt: 'このリボルビング払いモデルを現実のクレジットカード利用へ適用する際の解釈に関する次の記述 a・b の正誤の組合せを選べ。',
+                    statements: {
+                        a: '確定的モデルは数式から一意に計算されるため、途中で追加の買い物をしたり金利改定や延滞が起きたりしても、図B-1の完済月数と総支払利息は絶対に変わらない。',
+                        b: '現実のすべての契約規約や突発的な支出を100%完全に再現できない限り、単純化した数式モデルを作成して事前検証すること自体にはまったく意味がない。'
+                    },
                     opts: [
-                        '追加購入・金利改定・遅延損害金など単純化で省いた現実要因がある前提を踏まえ、余裕ある返済計画を立てる。',
-                        '確定的モデルは数学的に厳密なので、追加の買い物や延滞が起きても図B-1の完済月数は絶対にズレない。',
-                        '現実のすべての契約条件を完全に再現できない限り、単純化した数式モデルを作成すること自体に意味はない。',
-                        'モデルの誤差をなくすため、年利の欄へ毎回サイコロの乱数を代入して確率的モデルへ変更すべきである。'
+                        'a：正 ／ b：正',
+                        'a：正 ／ b：誤',
+                        'a：誤 ／ b：正',
+                        'a：誤 ／ b：誤'
                     ],
-                    ans: 0,
-                    explain: 'モデル化とは「目的に合わせて本質を抜き出し単純化すること」。省いた仮定（追加利用・金利変更・手数料等）の存在を意識しながら結果を解釈・活用するのがシミュレーションリテラシーの基本だ！',
+                    ans: 3,
+                    explain: 'a・b ともに誤！モデル化とは「目的に合わせて本質を抜き出し単純化すること」であり事前予測に極めて有効だが、省いた仮定（追加利用・金利変更・遅延損害金等）が起きれば結果は変化する前提を意識して活用するのが重要！',
                     reviewApp: { title: 'エクセル猫の電脳決闘', url: `${GH_BASE}/joho1-ch6-excel-duel/` }
                 }
             ]
@@ -1029,13 +1177,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q3_1',
                     label: 'ア',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第4章：選択ソート内側ループ開始位置',
-                    prompt: 'プログラム1（選択ソート）の 07 行目【ア】に入る、未整列部分の最小値を探索する内側ループ j の開始値として正しいものを選べ。',
+                    prompt: 'プログラム1（選択ソート）の 07 行目【ア】に入る、未整列部分の最小値を探索する内側ループ j の開始値を次の語群から選べ。',
                     opts: [
                         'i + 1',
                         '0',
                         'i - 1',
-                        '1'
+                        '1',
+                        'n - 1',
+                        'min_idx'
                     ],
                     ans: 0,
                     explain: '06行目で暫定最小値の位置を min_idx = i にセットしているため、比較対象はその右隣の添字 i + 1 から末尾 n - 1 まで調べればよい！0から回すとすでに確定済みの左側要素と誤って比較してしまう。',
@@ -1109,13 +1260,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q3_6',
                     label: 'カ',
                     points: 3,
+                    format: 'vocab6',
                     unit: '第4章：挿入ソートのwhile継続条件と短絡評価',
-                    prompt: 'プログラム2（挿入ソート）の 08 行目【カ】に入る、配列の範囲外参照を防ぎつつ key より大きい要素を右へずらす継続条件式を選べ。',
+                    prompt: 'プログラム2（挿入ソート）の 08 行目【カ】に入る、配列の範囲外参照を防ぎつつ key より大きい要素を右へずらす継続条件式を次の語群から選べ。',
                     opts: [
                         'j >= 0 かつ A[j] > key',
                         'j > 0 かつ A[j] < key',
                         'j >= 0 または A[j] > key',
-                        'j <= n - 1 かつ A[j] == key'
+                        'j <= n - 1 かつ A[j] == key',
+                        'j > 0 かつ A[j] > key',
+                        'j >= 0 かつ A[j] < key'
                     ],
                     ans: 0,
                     explain: '先頭要素 A[0] まで比較する必要があるため「j >= 0」が必須（j > 0 だと A[0] を調べ落とす！）。さらに「かつ」で A[j] > key と繋ぎ、j >= 0 を先に書くことで j = -1 のときの配列外参照を防ぐ！',
@@ -1189,16 +1343,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q3_11',
                     label: 'サ',
                     points: 3,
+                    format: 'ab',
+                    noShuffle: true,
                     unit: '第6章：大数の法則・確率的ゆらぎと試行回数',
-                    prompt: '図3-2(右)の実験結果（N = 100 〜 100,000）から読み取れる、モンテカルロ法の統計的性質として最も適切なものを選べ。',
+                    prompt: 'プログラム3と図3-2(右)の実験結果（N = 100 〜 100,000）から読み取れるモンテカルロ法の統計的性質に関する次の記述 a・b の正誤の組合せを選べ。',
+                    statements: {
+                        a: '試行回数 N を増やすほど推定値のばらつきは小さく真値 π 付近へ収束する傾向があるが、確率的ゆらぎがあるため毎回必ず単調に誤差が減るとは限らない。',
+                        b: '試行回数を N = 100,000 まで増やせば、有限回のモンテカルロ法シミュレーションだけで円周率の厳密な値を小数第100位まで誤差なく確定できる。'
+                    },
                     opts: [
-                        'Nを増やすほど推定値のばらつきは小さく真値付近へ収束する傾向があるが、毎回必ず単調に誤差が減るとは限らない。',
-                        'Nを100から1,000へ10倍に増やせば、どの試行でも必ず偶然の偏りが消えて誤差が厳密に10分の1になる。',
-                        'N = 100 のときにたまたま 3.14 に近い値が出た場合は、それ以上Nを増やさない方が常に最も正確な推定値になる。',
-                        'Nを100,000まで増やせば、有限回のモンテカルロ法だけで円周率の厳密な値を小数第100位まで確定できる。'
+                        'a：正 ／ b：正',
+                        'a：正 ／ b：誤',
+                        'a：誤 ／ b：正',
+                        'a：誤 ／ b：誤'
                     ],
-                    ans: 0,
-                    explain: '大数の法則により N を大きくするほど推定値の分散（ばらつき）は小さくなり真値 π へ近づく傾向がある。しかし確率的手法のため、図3-2(右)の紫線のように N=100 より N=1,000 の方が一時的に真値から離れることもあり得る！',
+                    ans: 1,
+                    explain: 'a は正（大数の法則で N が大きいほど分散は縮小するが、紫線のように一時的に真値から離れる試行もあり得る）。b は誤（モンテカルロ法は乱数に基づく近似推定であり、有限試行で小数第100位まで厳密確定することはできない！）。',
                     reviewApp: { title: 'サイコロ神社の豪運猫', url: `${GH_BASE}/joho1-ch6-dice-shrine/` }
                 }
             ],
@@ -1324,6 +1484,13 @@ window.MOCK_EXAM_2027_VOL2 = {
                             <text x="415" y="145" text-anchor="middle" fill="#5EEAD4" font-size="10.5" font-weight="900">1年生 (B優位!)</text>
                         </svg>
                     </div>
+                    <div class="exam-cond-box" style="margin-top:8px;">
+                        <div class="exam-cond-title">🔎 【層別分析と交絡因子（シンプソンのパラドックス）の確認メモ】</div>
+                        <ul>
+                            <li>試食人数構成：A案（激辛）は「3年生90名・1年生10名」、B案（チーズ）は「3年生10名・1年生90名」と<strong>学年構成比が大きく偏っている</strong>。</li>
+                            <li>全体比較だけで即断すると、属性（学年）という<strong>交絡因子</strong>の影響に騙され、どの学年でも評価が高い案を見落としてしまう。</li>
+                        </ul>
+                    </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】</strong> に解答せよ。</p>
                 </div>
 
@@ -1340,6 +1507,40 @@ window.MOCK_EXAM_2027_VOL2 = {
                             <tr><td><strong>英語</strong></td><td>82 点</td><td>70 点</td><td>12 点</td><td>+12 点</td></tr>
                         </tbody>
                     </table>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>表4-2を見てよ！英語は82点で情報Ⅰは78点だし、どちらも学年平均よりちょうど <code>+12点</code> 高いよね。素点が4点も高い英語の方が当然すごいはずだよね？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ブロッコリーさん：</span><span>いや、<strong>図4-2</strong>の2つの分布の山を見比べてごらん！情報Ⅰは標準偏差が <code>8点</code> でみんな平均66点の周りにギュッと密集しているから、そこから <code>+12点</code> 飛び出すのはかなり上位なんだよ。一方、英語は標準偏差が <code>12点</code> で裾野が広いから、<code>+12点</code> はちょうど標準偏差1個分（<code>+1.0σ</code>）の位置なんだ（<strong>【エ】【オ】</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>素晴らしい図解だね！標準化（Zスコア）に変換するとどんなテストも「平均 <code>0</code>・標準偏差 <code>1</code>」の共通のものさしに揃うんだ。さらに正規分布に従う集団で、平均 <code>±1σ</code>・<code>±2σ</code>・<code>±3σ</code> の範囲にデータが何％くらい収まるかもセットで押さえておこう（<strong>【カ】</strong>）。</span></div>
+                    </div>
+                    <div class="svg-frame">
+                        <div class="fig-cap">図4-2：情報Ⅰ（平均66・σ=8）vs 英語（平均70・σ=12）の分布と標準化位置（Zスコア）比較</div>
+                        <svg viewBox="0 0 540 164" class="exam-svg" aria-label="情報Iと英語の標準偏差と偏差値比較図">
+                            <rect x="2" y="2" width="536" height="160" rx="10" fill="#07191A" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.5"/>
+                            <!-- 左：情報I -->
+                            <text x="138" y="22" text-anchor="middle" fill="#5EEAD4" font-size="11.5" font-weight="900">情報Ⅰ（平均 66 / σ = 8）</text>
+                            <line x1="24" y1="126" x2="252" y2="126" stroke="#64748B" stroke-width="1.5"/>
+                            <path d="M 38 126 Q 92 124 114 78 Q 138 30 162 78 Q 184 124 238 126" fill="#0D9488" fill-opacity="0.28" stroke="#2DD4BF" stroke-width="2.2"/>
+                            <line x1="138" y1="42" x2="138" y2="126" stroke="#94A3B8" stroke-dasharray="4,3"/>
+                            <line x1="186" y1="48" x2="186" y2="126" stroke="#FDE047" stroke-width="2.2"/>
+                            <circle cx="186" cy="96" r="4.5" fill="#FDE047"/>
+                            <text x="138" y="142" text-anchor="middle" fill="#94A3B8" font-size="9.5">平均 66</text>
+                            <text x="192" y="142" text-anchor="middle" fill="#FEF08A" font-size="9.5" font-weight="900">78点 (+12点)</text>
+                            <text x="193" y="64" text-anchor="start" fill="#FEF08A" font-size="9.5" font-weight="900">山が鋭い!</text>
+
+                            <line x1="270" y1="20" x2="270" y2="148" stroke="#334155" stroke-dasharray="4,4"/>
+
+                            <!-- 右：英語 -->
+                            <text x="404" y="22" text-anchor="middle" fill="#DDD6FE" font-size="11.5" font-weight="900">英語（平均 70 / σ = 12）</text>
+                            <line x1="290" y1="126" x2="518" y2="126" stroke="#64748B" stroke-width="1.5"/>
+                            <path d="M 296 126 Q 344 118 372 86 Q 404 54 436 86 Q 464 118 512 126" fill="#7C3AED" fill-opacity="0.25" stroke="#A78BFA" stroke-width="2.2"/>
+                            <line x1="404" y1="54" x2="404" y2="126" stroke="#94A3B8" stroke-dasharray="4,3"/>
+                            <line x1="448" y1="60" x2="448" y2="126" stroke="#FB7185" stroke-width="2.2"/>
+                            <circle cx="448" cy="96" r="4.5" fill="#FB7185"/>
+                            <text x="404" y="142" text-anchor="middle" fill="#94A3B8" font-size="9.5">平均 70</text>
+                            <text x="456" y="142" text-anchor="middle" fill="#FECDD3" font-size="9.5" font-weight="900">82点 (+12点)</text>
+                            <text x="455" y="72" text-anchor="start" fill="#DDD6FE" font-size="9.5" font-weight="900">裾が広い!</text>
+                        </svg>
+                    </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【エ】【オ】【カ】</strong> に解答せよ。</p>
                 </div>
 
@@ -1358,9 +1559,39 @@ window.MOCK_EXAM_2027_VOL2 = {
                             <tr><td>日別売上 <code>y</code></td><td>当日の売上合計（単位：千円、0円＝売上なし）</td></tr>
                         </tbody>
                     </table>
+                    <div class="svg-frame" style="margin-top:8px;">
+                        <div class="fig-cap">図4-3：単回帰モデル（<code>x₁</code>のみ）vs 重回帰モデル（<code>x₁, x₂</code>）の決定係数 R²（説明力）の比較</div>
+                        <svg viewBox="0 0 540 124" class="exam-svg" aria-label="単回帰と重回帰の決定係数R2比較バー">
+                            <rect x="2" y="2" width="536" height="120" rx="10" fill="#07191A" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="1.5"/>
+                            <text x="16" y="42" fill="#BAE6FD" font-size="11" font-weight="900">単回帰 (x₁のみ)</text>
+                            <rect x="130" y="24" width="136" height="28" rx="5" fill="#0284C7"/>
+                            <text x="198" y="42" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">説明分 R² = ?%</text>
+                            <rect x="268" y="24" width="244" height="28" rx="5" fill="#1E293B" stroke="#475569"/>
+                            <text x="390" y="42" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="800">残差（未説明の変動）</text>
+
+                            <text x="16" y="90" fill="#5EEAD4" font-size="11" font-weight="900">重回帰 (x₁, x₂)</text>
+                            <rect x="130" y="72" width="308" height="28" rx="5" fill="#0D9488"/>
+                            <text x="284" y="90" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">説明分 R² = 0.81（81%を説明!）</text>
+                            <rect x="440" y="72" width="72" height="28" rx="5" fill="#1E293B" stroke="#475569"/>
+                            <text x="476" y="90" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="800">19%</text>
+                        </svg>
+                    </div>
+                    <div class="fig-cap" style="margin-top:8px;">表4-4：データの4つの尺度水準と許容される演算・代表値の整理</div>
+                    <table class="exam-table compact">
+                        <thead>
+                            <tr><th>尺度水準</th><th>分類（＝ / ≠）</th><th>大小順序（＜ / ＞）</th><th>差の加減（＋ / −）</th><th>倍率比較（× / ÷）</th><th>具体例</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>名義尺度</td><td>○</td><td>×</td><td>×</td><td>×</td><td>血液型・クラス番号</td></tr>
+                            <tr><td>順序尺度</td><td>○</td><td>○</td><td>×</td><td>×</td><td>5段階満足度・順位</td></tr>
+                            <tr><td>間隔尺度</td><td>○</td><td>○</td><td>○</td><td>×</td><td>摂氏温度(℃)・西暦年</td></tr>
+                            <tr><td>比例尺度</td><td>○</td><td>○</td><td>○</td><td>○</td><td>売上金額・身長・時間</td></tr>
+                        </tbody>
+                    </table>
                     <div class="exam-dialog">
-                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>わあ、決定係数 <code>R²</code> が大きく上がったね！じゃあ明日の予報が最高気温 <code>24℃</code>、SNS投稿 <code>5回</code> のとき、予測売上は何千円になるんだろう？それと、「最高気温が <code>10℃</code> の日より <code>20℃</code> の日の方がちょうど2倍暖かい」って発表スライドに書いてもいい？</span></div>
-                        <div class="dlg-line"><span class="dlg-sp alt">ブロッコリーさん：</span><span>ちょっと待って！摂氏温度（℃）の <code>0℃</code> って「熱エネルギーが完全ゼロ（無）」という意味じゃなくて、ただ水が凍る基準点だよね？データの<strong>4つの尺度水準</strong>を間違えると、してはいけない計算をしてしまうよ！（<strong>【コ】【サ】</strong>）</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>わあ、図4-3みたいに決定係数 <code>R²</code> が大きく上がったね！じゃあ明日の予報が最高気温 <code>24℃</code>、SNS投稿 <code>5回</code> のとき、予測売上は何千円になるんだろう（<strong>【ク】</strong>）？それなら説明変数を10個も20個も手当たり次第に増やせば、未来の売上を100%完璧に当てられるのかな？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>そこが重回帰分析の落とし穴だよ！無関係な変数を増やしすぎると過去データだけに過剰適合（過学習）するし、最高気温と体感温度のように互いに強く相関する変数同士を同時に入れると係数の推定が不安定になる（多重共線性）んだ（<strong>【ケ】</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ブロッコリーさん：</span><span>それとさっきおにぎりさんが言っていた「最高気温が <code>10℃</code> の日より <code>20℃</code> の日の方がちょうど2倍暖かい」という表現も要注意だよ！表4-4の<strong>4つの尺度水準</strong>で確認すると、摂氏温度（℃）の <code>0℃</code> は「熱エネルギーが完全ゼロ（無）」じゃなくて水が凍る基準点に過ぎないからね！（<strong>【コ】【サ】</strong>）</span></div>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【キ】【ク】【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
@@ -1402,29 +1633,34 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q4_3',
                     label: 'ウ',
                     points: 2,
+                    multi: 2,
                     unit: '第6章：クロス集計と層別分析の実践的留意点',
-                    prompt: '今回の分析結果を踏まえ、アンケートや調査データのクロス集計を解釈する際の適切な態度として最も妥当なものを選べ。',
+                    prompt: '今回のシンプソンのパラドックスを踏まえ、アンケートや調査データのクロス集計を分析・解釈する際の適切な態度として正しいものを、次の5つから 2 つ選べ（順不同・完答）。',
                     opts: [
-                        '全体の単純比較だけで即断せず、属性（学年・性別など）ごとの人数比の偏りを確認し層別比較を行う。',
-                        '層別すると結論が複雑になるため、今後は常に全体合計の度数だけを見て多数決で判断する。',
-                        '満足人数が72名と最も多い「3年生のA案」だけを取り出し、1年生のデータは外れ値として削除する。',
-                        '割合ではなく人数の差で比較すれば交絡因子の影響は常に消えるため、パーセント計算は行わない。'
+                        '全体合計の単純比較だけで結論を急がず、属性（学年・性別など）ごとの人数構成比に偏りがないか確認する。',
+                        '層別すると結論が複雑になって見づらいため、今後は常に全体合計の度数だけを見て多数決で判断する。',
+                        '満足人数が72名と最も多い「3年生のA案」だけを残し、評価が厳しかった1年生のデータは外れ値として削除する。',
+                        '交絡因子が疑われる属性ごとに層別クロス集計を行い、各層ごとの条件付き割合（満足率など）を並べて比較する。',
+                        '割合（%）を使わず実数の差だけで比較すれば交絡因子の影響は常に消えるため、パーセント計算は行わない。'
                     ],
-                    ans: 0,
-                    explain: '背景にある属性（交絡因子）の人数構成が偏っていると、全体平均や全体割合は実態と真逆の印象を与え得る。必ず層別クロス集計で各層ごとの条件付き割合を確認しよう！',
+                    ans: [0, 3],
+                    explain: '正しい態度は「① 属性ごとの人数構成比の偏りを確認すること」と「② 交絡因子となり得る属性別に層別クロス集計を行い、各層の条件付き割合を比較すること」の2つ！都合の悪い層を削除する恣意的操作はNG。',
                     reviewApp: { title: 'ねこ税務署・お小遣い帳の査察', url: `${GH_BASE}/joho1-ch6-stats-audit/` }
                 },
                 {
                     id: 'q4_4',
                     label: 'エ',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第6章：標準化（Zスコア）と偏差値の計算',
-                    prompt: '表4-2のデータから計算される、おにぎりさんの「情報Ⅰ」と「英語」の標準化得点（Zスコア）および偏差値の組合せとして正しいものを選べ。',
+                    prompt: '表4-2・図4-2から計算される、おにぎりさんの「情報Ⅰ」と「英語」の標準化得点（Zスコア）および偏差値の組合せを次の語群から選べ。',
                     opts: [
                         '情報Ⅰ：Z = +1.50（偏差値 65.0） ／ 英語：Z = +1.00（偏差値 60.0）',
                         '情報Ⅰ：Z = +1.00（偏差値 60.0） ／ 英語：Z = +1.50（偏差値 65.0）',
                         '情報Ⅰ：Z = +1.20（偏差値 62.0） ／ 英語：Z = +1.20（偏差値 62.0）',
-                        '情報Ⅰ：Z = +1.50（偏差値 51.5） ／ 英語：Z = +1.00（偏差値 51.0）'
+                        '情報Ⅰ：Z = +1.50（偏差値 51.5） ／ 英語：Z = +1.00（偏差値 51.0）',
+                        '情報Ⅰ：Z = +0.67（偏差値 56.7） ／ 英語：Z = +1.00（偏差値 60.0）',
+                        '情報Ⅰ：Z = +1.50（偏差値 62.0） ／ 英語：Z = +1.00（偏差値 62.0）'
                     ],
                     ans: 0,
                     explain: '情報Ⅰ：Z = (78−66) ÷ 8 = +1.50 → 偏差値 = 50 + 10×1.50 = 65.0！英語：Z = (82−70) ÷ 12 = +1.00 → 偏差値 = 50 + 10×1.00 = 60.0！素点とは逆転して情報Ⅰの方が高評価となる！',
@@ -1450,13 +1686,16 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q4_6',
                     label: 'カ',
                     points: 2,
+                    format: 'vocab6',
                     unit: '第6章：標準化後の統計量と正規分布の目安',
-                    prompt: '任意の量的データを標準化（Zスコア変換）した後のデータ群が常に持つ「平均値と標準偏差」、および正規分布における「平均 ± 2σ（偏差値30〜70）」の範囲に収まるデータ割合の目安を選べ。',
+                    prompt: '任意の量的データを標準化（Zスコア変換）した後のデータ群が常に持つ「平均値と標準偏差」、および正規分布における「平均 ± 2σ（偏差値30〜70）」の範囲に収まるデータ割合の目安を次の語群から選べ。',
                     opts: [
                         '平均 0・標準偏差 1 ／ 約 95% が収まる',
                         '平均 50・標準偏差 10 ／ 約 50% が収まる',
                         '平均 0・標準偏差 1 ／ 約 68% が収まる',
-                        '平均 1・標準偏差 0 ／ 約 99.7% が収まる'
+                        '平均 1・標準偏差 0 ／ 約 99.7% が収まる',
+                        '平均 0・標準偏差 1 ／ 約 99.7% が収まる',
+                        '平均 50・標準偏差 10 ／ 約 95% が収まる'
                     ],
                     ans: 0,
                     explain: 'Zスコアへ標準化すると常に「平均 0・標準偏差 1」になる（偏差値はさらに 50+10Z で平均50・標準偏差10へ変換したもの）。正規分布では ±1σ に約68%、±2σ に約95%、±3σ に約99.7% が収まる！',
@@ -1498,16 +1737,22 @@ window.MOCK_EXAM_2027_VOL2 = {
                     id: 'q4_9',
                     label: 'ケ',
                     points: 2,
+                    format: 'ab',
+                    noShuffle: true,
                     unit: '第6章：重回帰の精度向上と過学習・多重共線性リスク',
-                    prompt: '説明変数を1つ（R² = 0.36）から2つ（R² = 0.81）へ増やした重回帰分析の評価と、さらに無関係な変数や強く相関する変数同士を大量に追加した場合の注意点として最も適切なものを選べ。',
+                    prompt: '重回帰分析において説明変数を追加する際の評価・注意点に関する次の記述 a・b の正誤の組合せを選べ。',
+                    statements: {
+                        a: '説明変数の個数を増やせば増やすほど、未知の未来データに対する予測精度は例外なく向上し、変数が十分多ければ予測誤差は完全に 0 になる。',
+                        b: '互いに強く相関する説明変数同士を同時にモデルへ組み込むと、個々の偏回帰係数の推定値が不安定になる「多重共線性」という問題が生じ得る。'
+                    },
                     opts: [
-                        'SNS投稿数の追加で説明力が大きく向上したが、変数を無闇に増やすと過去データへの過剰適合や多重共線性の問題が起きる。',
-                        '説明変数を増やすほど未知の未来データに対する予測精度は例外なく向上し、変数が100個あれば誤差は完全に0になる。',
-                        '説明変数同士の相関係数が +0.99 のように極めて高い変数を同時に複数入れるほど、各係数の推定精度は安定する。',
-                        '重回帰分析では決定係数 R² が 0.5 を超えると数学的に矛盾が生じるため、単回帰モデルへ戻す必要がある。'
+                        'a：正 ／ b：正',
+                        'a：正 ／ b：誤',
+                        'a：誤 ／ b：正',
+                        'a：誤 ／ b：誤'
                     ],
-                    ans: 0,
-                    explain: '有効な説明変数を加えると当てはまり（R²）は大きく改善するが、変数を無闇に増やすと訓練データだけに過剰に適合する（過学習）うえ、説明変数同士が強く相関すると係数推定が不安定になる（多重共線性）！',
+                    ans: 2,
+                    explain: 'a は誤（無闇に説明変数を増やすと過去データだけに過剰適合する「過学習」が起き、かえって未知データへの予測精度が悪化する！）。b は正（相関が非常に高い変数同士を両方入れると多重共線性で係数推定が不安定になる）。',
                     reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
                 },
                 {
