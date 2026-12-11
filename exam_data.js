@@ -833,7 +833,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                         <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>なるほど！バブルソートは隣同士が逆転しているたびに何度も交換するけど、選択ソートは最小値の位置だけメモしておいて<strong>1パスで最大1回しか交換しない</strong>から、データ交換の回数がずっと少なくて済むんだね！ただ、もし最初から完全に昇順の配列を渡しても、選択ソートの比較回数って減るのかな？</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>鋭い質問だね！選択ソートは「未整列部分の最小値を確実に探す」ために毎回末尾まで必ず比較するから、データの並び方にかかわらず比較回数は常に一定なんだ（<strong>【オ】</strong>）。一方、トランプの手札を1枚ずつ正しい位置へ差し込んでいく<strong>挿入ソート</strong>（<strong>プログラム2</strong>）は、ほぼ昇順に並んでいるデータに対して驚くほど少ない比較回数で終わる特徴があるんだよ。両者のプログラムと動作を比べてみよう！</span></div>
                         <div class="dlg-line"><span class="dlg-sp">ハムスターさん：</span><span>挿入ソートでは、左側 <code>0〜i-1</code> がすでに昇順に整列済みだとみなして、新しい要素 <code>key = A[i]</code> を左方向（<code>j = i - 1</code> から降順）へ比べていくんだね。<code>A[j] &gt; key</code> である間は <code>A[j]</code> を1つ右へずらして空きを作り、ループを抜けた直後にその空き位置へ <code>key</code> を差し込むんだ！</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>そう！注意点として、プログラム2の05行目の繰り返し条件では、<code>j</code> が <code>0</code> より小さく（<code>-1</code> に）なって配列外参照を起こさないよう、<strong>添字の範囲チェックを左側（先）に書く</strong>のがとても大切だよ（<strong>【カ】</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>そう！注意点として、プログラム2の08行目の繰り返し条件では、<code>j</code> が <code>0</code> より小さく（<code>-1</code> に）なって配列外参照を起こさないよう、<strong>添字の範囲チェックを左側（先）に書く</strong>のがとても大切だよ（<strong>【カ】</strong>）。さらに13〜14行目で「ループを抜ける直前に偽になった最後の1回の比較」も計上することで、ほぼ昇順データと完全昇順データの正確な比較回数をメイン処理（18〜26行目）で比べてみよう！</span></div>
                     </div>
 
                     <div class="svg-frame">
@@ -867,29 +867,63 @@ window.MOCK_EXAM_2027_VOL2 = {
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム1：選択ソート（DNCL）</div>
-<pre class="dncl-code"><span class="ln">01</span> n = 要素数(Vote)
-<span class="ln">02</span> i を 0 から n - 2 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">03</span>   min_idx = i
-<span class="ln">04</span>   j を <span class="blank-chip">【 ア 】</span> から n - 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">05</span>     もし <span class="blank-chip">【 イ 】</span> ならば：
-<span class="ln">06</span>       min_idx = j
-<span class="ln">07</span>   もし min_idx != i ならば：
-<span class="ln">08</span>     tmp = Vote[i]
-<span class="ln">09</span>     Vote[i] = Vote[min_idx]
-<span class="ln">10</span>     <span class="blank-chip">【 ウ 】</span></pre>
+                        <div class="dncl-head">プログラム1：選択ソート関数 <code>selection_sort</code>（連動配列整列＆比較・交換計測・DNCL・全26行）</div>
+<pre class="dncl-code"><span class="ln">01</span> 関数 selection_sort(Vote, PhotoID) を定義する：
+<span class="ln">02</span>   n = 要素数(Vote)
+<span class="ln">03</span>   cmp_cnt = 0                              # 比較回数のカウンタ
+<span class="ln">04</span>   swap_cnt = 0                             # 交換回数のカウンタ
+<span class="ln">05</span>   i を 0 から n - 2 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">06</span>     min_idx = i
+<span class="ln">07</span>     j を <span class="blank-chip">【 ア 】</span> から n - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">08</span>       cmp_cnt = cmp_cnt + 1
+<span class="ln">09</span>       もし <span class="blank-chip">【 イ 】</span> ならば：
+<span class="ln">10</span>         min_idx = j
+<span class="ln">11</span>     もし min_idx != i ならば：
+<span class="ln">12</span>       tmp = Vote[i]
+<span class="ln">13</span>       Vote[i] = Vote[min_idx]
+<span class="ln">14</span>       <span class="blank-chip">【 ウ 】</span>
+<span class="ln">15</span>       tmp_id = PhotoID[i]
+<span class="ln">16</span>       PhotoID[i] = PhotoID[min_idx]
+<span class="ln">17</span>       PhotoID[min_idx] = tmp_id
+<span class="ln">18</span>       swap_cnt = swap_cnt + 1
+<span class="ln">19</span>   [cmp_cnt, swap_cnt] を返す
+<span class="ln">20</span>
+<span class="ln">21</span> Vote    = [42, 15, 38, 10, 27]             # 各作品の得票数
+<span class="ln">22</span> PhotoID = ["P01", "P02", "P03", "P04", "P05"]
+<span class="ln">23</span> r_sel = selection_sort(Vote, PhotoID)
+<span class="ln">24</span> 表示する("選択ソート比較:", r_sel[0], "回 / 交換:", r_sel[1], "回")
+<span class="ln">25</span> r_asc = selection_sort([10, 15, 27, 38, 42], ["P1","P2","P3","P4","P5"])
+<span class="ln">26</span> 表示する("完全昇順時の比較:", r_asc[0], "回 / 交換:", r_asc[1], "回")</pre>
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム2：挿入ソート（DNCL）</div>
-<pre class="dncl-code"><span class="ln">01</span> n = 要素数(A)
-<span class="ln">02</span> i を 1 から n - 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">03</span>   key = A[i]
-<span class="ln">04</span>   j = i - 1
-<span class="ln">05</span>   <span class="blank-chip">【 カ 】</span> の間繰り返す：
-<span class="ln">06</span>     A[j + 1] = <span class="blank-chip">【 キ 】</span>
-<span class="ln">07</span>     j = j - 1
-<span class="ln">08</span>   A[j + 1] = key</pre>
+                        <div class="dncl-head">プログラム2：挿入ソート関数 <code>insertion_sort</code>（比較・右シフト計測＆ベンチマーク・DNCL・全26行）</div>
+<pre class="dncl-code"><span class="ln">01</span> 関数 insertion_sort(A) を定義する：
+<span class="ln">02</span>   n = 要素数(A)
+<span class="ln">03</span>   cmp_cnt = 0                              # 要素値の比較回数
+<span class="ln">04</span>   shift_cnt = 0                            # 右シフトの回数
+<span class="ln">05</span>   i を 1 から n - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">06</span>     key = A[i]
+<span class="ln">07</span>     j = i - 1
+<span class="ln">08</span>     <span class="blank-chip">【 カ 】</span> の間繰り返す：
+<span class="ln">09</span>       cmp_cnt = cmp_cnt + 1
+<span class="ln">10</span>       A[j + 1] = <span class="blank-chip">【 キ 】</span>
+<span class="ln">11</span>       shift_cnt = shift_cnt + 1
+<span class="ln">12</span>       j = j - 1
+<span class="ln">13</span>     もし j &gt;= 0 ならば：
+<span class="ln">14</span>       cmp_cnt = cmp_cnt + 1                # ループ終了時の最後の比較を計上
+<span class="ln">15</span>     A[j + 1] = key
+<span class="ln">16</span>   [cmp_cnt, shift_cnt] を返す
+<span class="ln">17</span>
+<span class="ln">18</span> Near = [10, 15, 27, 38, 30]                # ほぼ昇順の配列
+<span class="ln">19</span> r_near = insertion_sort(Near)
+<span class="ln">20</span> 表示する("ほぼ昇順 → 比較:", r_near[0], "回 / 右シフト:", r_near[1], "回")
+<span class="ln">21</span>
+<span class="ln">22</span> Asc = [10, 15, 27, 30, 38]                 # 完全昇順の配列
+<span class="ln">23</span> r_asc = insertion_sort(Asc)
+<span class="ln">24</span> 表示する("完全昇順 → 比較:", r_asc[0], "回 / 右シフト:", r_asc[1], "回")
+<span class="ln">25</span> diff = 10 - r_near[0]
+<span class="ln">26</span> 表示する("選択ソート(10回)との比較回数差:", diff, "回")</pre>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】【カ】【キ】【ク】</strong> に解答せよ。</p>
                 </div>
@@ -957,15 +991,35 @@ window.MOCK_EXAM_2027_VOL2 = {
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム3：モンテカルロ法による円周率 π の近似（DNCL）</div>
-<pre class="dncl-code"><span class="ln">01</span> cnt = 0
-<span class="ln">02</span> i を 1 から N まで 1 ずつ増やしながら繰り返す：
-<span class="ln">03</span>   x = 乱数()   # 0 以上 1 未満の一様実数乱数
-<span class="ln">04</span>   y = 乱数()
-<span class="ln">05</span>   もし <span class="blank-chip">【 ケ 】</span> ならば：
-<span class="ln">06</span>     cnt = cnt + 1
-<span class="ln">07</span> pi_est = <span class="blank-chip">【 コ 】</span>
-<span class="ln">08</span> pi_est を表示する</pre>
+                        <div class="dncl-head">プログラム3：モンテカルロ法 <code>sim_pi(N)</code> ＆ 4段階N×3試行の収束・誤差検証メイン（DNCL・全28行）</div>
+<pre class="dncl-code"><span class="ln">01</span> 関数 sim_pi(N) を定義する：
+<span class="ln">02</span>   cnt = 0
+<span class="ln">03</span>   i を 1 から N まで 1 ずつ増やしながら繰り返す：
+<span class="ln">04</span>     x = 乱数()                             # 0 以上 1 未満の一様実数乱数
+<span class="ln">05</span>     y = 乱数()
+<span class="ln">06</span>     もし <span class="blank-chip">【 ケ 】</span> ならば：
+<span class="ln">07</span>       cnt = cnt + 1
+<span class="ln">08</span>   pi_est = <span class="blank-chip">【 コ 】</span>
+<span class="ln">09</span>   pi_est を返す
+<span class="ln">10</span>
+<span class="ln">11</span> PI_TRUE = 3.141593                         # 比較用の円周率（小数第6位）
+<span class="ln">12</span> N_list = [100, 1000, 10000, 100000]        # 検証する4段階の試行回数
+<span class="ln">13</span> trials = 3                                 # 各Nあたりの独立実験回数
+<span class="ln">14</span> k を 0 から 要素数(N_list) - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">15</span>   N = N_list[k]
+<span class="ln">16</span>   sum_pi = 0
+<span class="ln">17</span>   max_err = 0
+<span class="ln">18</span>   t を 1 から trials まで 1 ずつ増やしながら繰り返す：
+<span class="ln">19</span>     est = sim_pi(N)
+<span class="ln">20</span>     sum_pi = sum_pi + est
+<span class="ln">21</span>     err = est - PI_TRUE
+<span class="ln">22</span>     もし err &lt; 0 ならば：
+<span class="ln">23</span>       err = -err                           # 絶対誤差 |est - π| を算出
+<span class="ln">24</span>     もし err &gt; max_err ならば：
+<span class="ln">25</span>       max_err = err
+<span class="ln">26</span>   avg_pi = sum_pi / trials
+<span class="ln">27</span>   表示する("N=", N, " / 3試行平均:", avg_pi, " / 最大誤差:", max_err)
+<span class="ln">28</span> 表示する("8点手動デモ例 (cnt=6):", 4 * 6 / 8)</pre>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
@@ -976,7 +1030,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'ア',
                     points: 2,
                     unit: '第4章：選択ソート内側ループ開始位置',
-                    prompt: 'プログラム1（選択ソート）の 04 行目【ア】に入る、未整列部分の最小値を探索する内側ループ j の開始値として正しいものを選べ。',
+                    prompt: 'プログラム1（選択ソート）の 07 行目【ア】に入る、未整列部分の最小値を探索する内側ループ j の開始値として正しいものを選べ。',
                     opts: [
                         'i + 1',
                         '0',
@@ -984,7 +1038,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                         '1'
                     ],
                     ans: 0,
-                    explain: '03行目で暫定最小値の位置を min_idx = i にセットしているため、比較対象はその右隣の添字 i + 1 から末尾 n - 1 まで調べればよい！0から回すとすでに確定済みの左側要素と誤って比較してしまう。',
+                    explain: '06行目で暫定最小値の位置を min_idx = i にセットしているため、比較対象はその右隣の添字 i + 1 から末尾 n - 1 まで調べればよい！0から回すとすでに確定済みの左側要素と誤って比較してしまう。',
                     reviewApp: { title: 'トレジャーハンター猫と魔宮のアルゴリズム', url: `${GH_BASE}/joho1-ch4-treasure-algo/` }
                 },
                 {
@@ -992,7 +1046,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'イ',
                     points: 2,
                     unit: '第4章：選択ソートの最小値更新条件',
-                    prompt: 'プログラム1の 05 行目【イ】に入る、昇順整列のために最小値位置 min_idx を更新する条件式を選べ。',
+                    prompt: 'プログラム1の 09 行目【イ】に入る、昇順整列のために最小値位置 min_idx を更新する条件式を選べ。',
                     opts: [
                         'Vote[j] < Vote[min_idx]',
                         'Vote[j] > Vote[min_idx]',
@@ -1008,7 +1062,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'ウ',
                     points: 2,
                     unit: '第4章：一時変数を用いた配列要素交換（スワップ）',
-                    prompt: 'プログラム1の 10 行目【ウ】に入る、Vote[i] と Vote[min_idx] の値を正しく入れ替える処理を選べ。',
+                    prompt: 'プログラム1の 14 行目【ウ】に入る、Vote[i] と Vote[min_idx] の値を正しく入れ替える処理を選べ。',
                     opts: [
                         'Vote[min_idx] = tmp',
                         'Vote[i] = tmp',
@@ -1016,7 +1070,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                         'Vote[min_idx] = Vote[i]'
                     ],
                     ans: 0,
-                    explain: '08行目で元の Vote[i] を tmp へ退避し、09行目で Vote[i] に最小値を代入したため、10行目では退避していた tmp を Vote[min_idx] へ戻せば交換完了！',
+                    explain: '12行目で元の Vote[i] を tmp へ退避し、13行目で Vote[i] に最小値を代入したため、14行目では退避していた tmp を Vote[min_idx] へ戻せば交換完了（続く15〜17行目で連動配列 PhotoID も同様にスワップする）！',
                     reviewApp: { title: 'ねこ宅配・配列パニック（配列演習）', url: `${GH_BASE}/joho1-ch4-array-panic/` }
                 },
                 {
@@ -1056,7 +1110,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'カ',
                     points: 3,
                     unit: '第4章：挿入ソートのwhile継続条件と短絡評価',
-                    prompt: 'プログラム2（挿入ソート）の 05 行目【カ】に入る、配列の範囲外参照を防ぎつつ key より大きい要素を右へずらす継続条件式を選べ。',
+                    prompt: 'プログラム2（挿入ソート）の 08 行目【カ】に入る、配列の範囲外参照を防ぎつつ key より大きい要素を右へずらす継続条件式を選べ。',
                     opts: [
                         'j >= 0 かつ A[j] > key',
                         'j > 0 かつ A[j] < key',
@@ -1072,7 +1126,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'キ',
                     points: 2,
                     unit: '第4章：挿入ソートの右シフト操作',
-                    prompt: 'プログラム2の 06 行目【キ】に入る、key の挿入場所を空けるために要素を1つ右へずらす右辺の式を選べ。',
+                    prompt: 'プログラム2の 10 行目【キ】に入る、key の挿入場所を空けるために要素を1つ右へずらす右辺の式を選べ。',
                     opts: [
                         'A[j]',
                         'A[j + 2]',
@@ -1080,7 +1134,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                         'A[i]'
                     ],
                     ans: 0,
-                    explain: 'key より大きい要素 A[j] を1つ右の枠 A[j + 1] へずらす処理なので「A[j + 1] = A[j]」！こうして空いた位置 A[j + 1] に08行目で key を差し込む。',
+                    explain: 'key より大きい要素 A[j] を1つ右の枠 A[j + 1] へずらす処理なので「A[j + 1] = A[j]」！こうして空いた位置 A[j + 1] に15行目で key を差し込む。',
                     reviewApp: { title: 'ねこ宅配・配列パニック（配列演習）', url: `${GH_BASE}/joho1-ch4-array-panic/` }
                 },
                 {
@@ -1104,7 +1158,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'ケ',
                     points: 2,
                     unit: '第6章：モンテカルロ法の四分円内判定条件',
-                    prompt: 'プログラム3（モンテカルロ法）の 05 行目【ケ】に入る、点 (x, y) が原点中心・半径1の四分円の内側または周上にあるかを判定する条件式を選べ。',
+                    prompt: 'プログラム3（モンテカルロ法）の 06 行目【ケ】に入る、点 (x, y) が原点中心・半径1の四分円の内側または周上にあるかを判定する条件式を選べ。',
                     opts: [
                         'x * x + y * y <= 1',
                         'x + y <= 1',
@@ -1120,7 +1174,7 @@ window.MOCK_EXAM_2027_VOL2 = {
                     label: 'コ',
                     points: 2,
                     unit: '第6章：モンテカルロ法の円周率推定式と手計算',
-                    prompt: 'プログラム3の 07 行目【コ】に入る円周率の推定式と、図3-2(左)のように N = 8 点打って四分円内に cnt = 6 点入ったときの推定値 pi_est の組合せを選べ。',
+                    prompt: 'プログラム3の 08 行目【コ】に入る円周率の推定式と、図3-2(左)のように N = 8 点打って四分円内に cnt = 6 点入ったときの推定値 pi_est の組合せを選べ。',
                     opts: [
                         '4 * cnt / N ／ 推定値は 3.0',
                         'cnt / N ／ 推定値は 0.75',
