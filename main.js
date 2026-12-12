@@ -65,6 +65,9 @@
             sound.playBgm('main');
         } else {
             sound.playBgm('title');
+            if (screenId === 'screen-title' && window.MockBoost) {
+                window.MockBoost.onShowTitle();
+            }
         }
     }
 
@@ -208,6 +211,7 @@
         updateTimerUI();
         state.timerId = setInterval(() => {
             if (state.timerPaused) return;
+            if (window.MockBoost) window.MockBoost.onTick(state.currentSecId, state.timeLeftSec);
             state.timeLeftSec = Math.max(0, state.timeLeftSec - 1);
             updateTimerUI();
             if (state.timeLeftSec === 0) {
@@ -268,6 +272,7 @@
         const flagFilterBtn = $('btn-filter-flag');
         if (flagFilterBtn) flagFilterBtn.classList.remove('active');
 
+        if (window.MockBoost) window.MockBoost.onStartExam(mode);
         startTimer(limitSec);
         renderExamView();
         showScreen('screen-exam');
@@ -331,6 +336,7 @@
                 </div>
                 ${sec.passageHtml}
             `;
+            if (window.MockBoost) window.MockBoost.onPassageRendered(sec.id);
         }
         const panePass = $('pane-passage');
         if (panePass) panePass.scrollTop = 0;
@@ -355,6 +361,7 @@
             }
         });
         state.gradedSections[sec.id] = { score, max, correctCnt, totalCnt: secQs.length };
+        if (window.MockBoost) window.MockBoost.onSectionGraded();
         const rate = max > 0 ? Math.round((score / max) * 100) : 0;
         if (rate >= 80) sound.playFanfare();
         else if (rate >= 57) sound.playSuccess();
@@ -484,13 +491,18 @@
                     renderSectionTabs();
                     renderQuestionCards(sec);
                 });
-                head.appendChild(flagBtn);
                 card.appendChild(head);
 
                 const pr = document.createElement('p');
                 pr.className = 'q-prompt';
                 pr.textContent = q.prompt;
                 card.appendChild(pr);
+
+                if (window.MockBoost) {
+                    window.MockBoost.decorateQuestionCard({ card, head, flagBtn, promptEl: pr, q, isGraded });
+                } else {
+                    head.appendChild(flagBtn);
+                }
 
                 if (q.statements && (q.statements.a || q.statements.b)) {
                     const abBox = document.createElement('div');
@@ -546,11 +558,12 @@
                                 sound.playLightOn();
                             }
                         }
+                        if (window.MockBoost) window.MockBoost.onAnswerSelected(q.id, idx);
                         renderSectionTabs();
                         updateProgressUI();
                         renderQuestionCards(sec);
                     });
-                    choicesDiv.appendChild(cBtn);
+                    choicesDiv.appendChild(window.MockBoost ? window.MockBoost.wrapChoiceWithElim(cBtn, q.id, idx, isGraded) : cBtn);
                 });
                 card.appendChild(choicesDiv);
 
@@ -699,6 +712,7 @@
 
         state.lastResult = { score, maxScore, rate, rank, mutter, usedSec, isTimeUp, sectionStats, wrongQs, details };
         renderResultScreen('all');
+        if (window.MockBoost) window.MockBoost.onSubmitResult(state.lastResult);
         showScreen('screen-result');
     }
 
@@ -838,6 +852,7 @@
                         <span class="q-label-pill">${d.sec.shortTitle} 【${d.q.label}】</span>
                         <span class="q-pts-pill">${d.isCorrect ? d.q.points : 0} / ${d.q.points}点</span>
                         <span class="q-unit-pill">${d.q.unit}</span>
+                        ${window.MockBoost ? window.MockBoost.getDetailConfidenceBadgeHtml(d) : ''}
                     </div>
                     <span class="detail-judge ${d.isCorrect ? 'ok' : 'ng'}">${d.isCorrect ? '⭕ 正解' : '❌ 不正解'}</span>
                 </div>
@@ -1077,4 +1092,18 @@
 
     renderTitleCards();
     bindEvents();
+    if (window.MockBoost) {
+        window.MockBoost.init({
+            volId: 'vol2',
+            volShort: 'Vol.2',
+            heroImg: './exam2_hero.jpg',
+            data: DATA,
+            state,
+            sound,
+            startExam,
+            getAllActiveQuestions,
+            isQuestionAnswered,
+            isQuestionCorrect
+        });
+    }
 })();
