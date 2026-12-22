@@ -642,6 +642,10 @@
                 navEl.appendChild(finBtn);
             }
         }
+
+        if (window.MockBoost && window.MockBoost.afterRenderQuestions) {
+            window.MockBoost.afterRenderQuestions(sec);
+        }
     }
 
     // ===== 総合採点＆弱点診断カルテ生成 =====
@@ -871,6 +875,10 @@
             `;
             listEl.appendChild(div);
         });
+
+        if (window.MockBoost && window.MockBoost.afterRenderDetailList) {
+            window.MockBoost.afterRenderDetailList(res, filterMode);
+        }
     }
 
     // ===== 第3問 DNCL 動的ステップトレースモーダル（3シナリオ） =====
@@ -1114,7 +1122,8 @@
                 const s = DATA.sections.find((x) => x.id === state.currentSecId) || DATA.sections[0];
                 if (s) renderQuestionCards(s);
             },
-            openTrace: () => openTraceModal(0)
+            openTrace: () => openTraceModal(0),
+            openTora: (tabIdx) => toraModal.open(tabIdx || 0)
         });
     }
 })();
